@@ -51,7 +51,6 @@ DJANGO_APPS = [
 ]
 
 THIRD_PARTY_APPS = [
-    "bootstrap5",
     "crispy_forms",
     "crispy_bootstrap5",
 ]
@@ -60,7 +59,7 @@ CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
 LOCAL_APPS  = [
-    "core_apps.tracker.apps",
+    "core_apps.tracker",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -80,7 +79,7 @@ ROOT_URLCONF = 'core.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [str(APP_DIR / "templates")],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -146,3 +145,13 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+MEDIA_ROOT = path.join(BASE_DIR, "media")
+MEDIA_URL = "/media/"
+
+
+if DEBUG:
+    STATICFILES_DIRS = [path.join(BASE_DIR, "static")]
+else:
+    STATIC_ROOT = path.join(BASE_DIR, "static")
