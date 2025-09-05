@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from pathlib import Path
 from os import getenv, path
 from dotenv import load_dotenv
+from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 # BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -21,7 +22,7 @@ BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
 
 APP_DIR = BASE_DIR / "core_apps"
 
-local_env_file = path.join(BASE_DIR, ".evns", ".env.dev")
+local_env_file = path.join(BASE_DIR, ".envs", ".env.dev")
 
 if path.isfile(local_env_file):
     load_dotenv(local_env_file)
@@ -31,9 +32,12 @@ if path.isfile(local_env_file):
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-sea#vh70l5&uzf3awe!y6vubygxnpcd@!iu751w9+z4p_0q!gc'
+SECRET_KEY = getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
+
+HASHID_FIELD_SALT = getenv("HASHID_FIELD_SALT")
+
 DEBUG = True
 
 ALLOWED_HOSTS = []
@@ -59,6 +63,7 @@ CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
 LOCAL_APPS  = [
+    "core_apps.users",
     "core_apps.tracker",
 ]
 
@@ -124,6 +129,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
@@ -143,6 +149,13 @@ STATIC_URL = 'static/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
+
+# Auth User
+AUTH_USER_MODEL = "users.User"
+
+LOGIN_URL = getenv("LOGIN_URL")
+LOGOUT_REDIRECT_URL = getenv("LOGOUT_REDIRECT_URL")
+LOGIN_REDIRECT_URL = getenv("LOGIN_REDIRECT_URL")
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 

@@ -1,0 +1,50 @@
+
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+      ZeroToNine | Login
+    </title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    
+    <!-- Favicons -->
+    <link rel="shortcut icon" type="image/jpg" href="{% static 'images/zeronine100.png' %}" />
+   
+  <!-- Main CSS File -->
+  <link href="{% static 'css/login.css' %}" rel="stylesheet">
+
+
+
+</head>
+<body>
+  
+    <main class="main">
+        <div class="wrapper">
+        <div class="logo">
+            <img src="{% static 'images/ZeroNineNumber100.png' %}" alt="Logo">
+        </div>
+        <div class="text-center mt-4 name">
+            Login
+        </div>
+        <form class="p-3 mt-3" method="post">
+            {% csrf_token %}
+            <div class="form-field d-flex align-items-center">
+                <span class="far fa-user"></span>
+                <input type="text" name="username" id="userName" placeholder="email">
+            </div>
+            <div class="form-field d-flex align-items-center">
+                <span class="fas fa-key"></span>
+                <input type="password" name="password" id="pwd" placeholder="Password">
+            </div>
+            <button class="btn mt-3">Login</button>
+        </form>
+        </div>
+    </main>
+
+</body>
+</html>
