@@ -15,7 +15,8 @@ body {
 
 .wrapper {
     max-width: 350px;
-    min-height: 500px;
+    /* max-height: 470px; */
+    min-height: 370px;
     margin: 80px auto;
     padding: 40px 30px 30px 30px;
     background-color: #ecf0f3;

@@ -12,9 +12,10 @@
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="{% url 'tracker_home' %}" class="active">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="departments.html">Departments</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="{% url 'tracker_duplicate' %}">Duplicates</a></li>
+          <li><a href="{% url 'tracker_unordered_duplicate' %}">Unordered</a></li>
+          <li><a href="{% url 'tracker_unordered_duplicate_crud' %}">UnorderedCRUD</a></li>
+          <!-- 
           <li><a href="doctors.html">Doctors</a></li>
           <li class="dropdown"><a href="#"><span>More Pages</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
@@ -28,8 +29,8 @@
               <li><a href="privacy.html">Privacy</a></li>
               <li><a href="404.html">404</a></li>
             </ul>
-          </li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          </li> -->
+          <!-- <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
               <li><a href="#">Dropdown 1</a></li>
               <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
@@ -45,7 +46,7 @@
               <li><a href="#">Dropdown 3</a></li>
               <li><a href="#">Dropdown 4</a></li>
             </ul>
-          </li>
+          </li> -->
 
           {% if user.is_authenticated %}
             <li><a href="{% url 'logout' %}">Logout</a></li>

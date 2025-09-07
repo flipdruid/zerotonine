@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block head_title %}Home{% endblock %}
+
+{% block content %}
+<div class="container ">
+    <div class="row">
+        <h4 class="mt-3 mb-3">Duplicate Numbers (unordered)</h4>
+
+        {% for group in duplicates %}
+        <div class="group">
+            <strong>Group ({{ group.0.normalized_number }})</strong>:
+            <ul>
+            {% for entry in group %}
+                <li>
+                {{ entry.number }}
+                <!-- Edit link -->
+                <a href="{% url 'tracker_unordered_update' entry.id %}">Update</a>
+                <!-- Delete link -->
+                <!-- <a href="#">Delete</a> -->
+                </li>
+            {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}
+
