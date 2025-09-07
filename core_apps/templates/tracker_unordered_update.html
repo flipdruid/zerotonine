@@ -8,7 +8,6 @@
         <div class=" col col-lg-4"></div>
          <div class="col col-lg-4">
              <h2>Edit Entry</h2>
-     
              <form method="post">
              {% csrf_token %}
              {{ form|crispy }}
@@ -16,8 +15,23 @@
 
                  <div class="btn-group" role="group" aria-label="Basic outlined example">
                      <button type="submit"  style="width: 100px;" class="btn btn-outline-primary mx-1 rounded" type="submit">Save</button>
+                    {% if 'unordered-duplicates-crudv3-from-unordered-duplicates' in  request.get_full_path %}
+                     <a class="btn btn-outline-primary mx-1 rounded" style="width: 100px;"  href="{% url 'tracker_unordered_duplicate' %}">Cancel</a>
+                    {% endif %}
+
+                    {% if 'duplicates-crud-from-index' in  request.get_full_path %}
+                     <a class="btn btn-outline-primary mx-1 rounded" style="width: 100px;"  href="{% url 'tracker_home' %}">Cancel</a>
+                    {% endif %}
+
+                    {% if 'duplicates-crud-from-duplicates' in  request.get_full_path %}
+                     <a class="btn btn-outline-primary mx-1 rounded" style="width: 100px;"  href="{% url 'tracker_duplicate' %}">Cancel</a>
+                    {% endif %}
+
+                    {% if 'unordered-duplicates-crudv1' in  request.get_full_path %}
                      <a class="btn btn-outline-primary mx-1 rounded" style="width: 100px;"  href="{% url 'tracker_unordered_duplicate_crud' %}">Cancel</a>
-                 </div>
+                    {% endif %}
+
+                    </div>
              </div>
              </form>
          </div>

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block head_title %}Home{% endblock %}
+
+{% block content %}
+<div class="container">
+   
+    <div class="row">
+        <div class="col"></div>
+        <div class="col">
+            {% for group in duplicates %}
+            <div class="group">
+                <strong>Group ({{ group.0.normalized_number }})</strong>:
+                {% for entry in group %}
+                <a href="{% url 'tracker_unordered_update_from_unordered_duplicates' entry.id %}">{{ entry.number }} </a> |
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="col"></div>
+    </div>
+
+</div>
+{% endblock %}
+

@@ -14,7 +14,7 @@ class HomeView(LoginRequiredMixin, TemplateView):
     #     "secret": settings.SECRET_KEY,
     # }
 
-class DuplicateNumberListView(ListView):
+class DuplicateNumberListView(LoginRequiredMixin, ListView):
     model = Entry
     template_name = "tracker_duplicates.html"
     context_object_name = "duplicates"
@@ -32,7 +32,7 @@ class DuplicateNumberListView(ListView):
         # Return actual duplicate records
         return Entry.objects.filter(number__in=dup_numbers).order_by('number')
 
-class UnorderedDuplicateNumberListView(ListView):
+class UnorderedDuplicateNumberListView(LoginRequiredMixin, ListView):
     model = Entry
     template_name = "tracker_unordered_duplicates.html"
     context_object_name = "duplicates"
@@ -53,7 +53,7 @@ class UnorderedDuplicateNumberListView(ListView):
     #     return duplicates
 
     def get_queryset(self):
-        entries = Entry.objects.all()
+        entries = Entry.objects.filter(status=True)
 
         # Group entries by normalized_number
         groups = {}
@@ -69,7 +69,7 @@ class UnorderedDuplicateNumberListView(ListView):
 
         return duplicates
 
-class UnorderedDuplicateNumberListViewCRUD(ListView):
+class UnorderedDuplicateNumberListViewCRUD(LoginRequiredMixin, ListView):
     model = Entry
     template_name = "tracker_unordered_duplicates_crud.html"
     context_object_name = "duplicates"
@@ -91,7 +91,7 @@ class UnorderedDuplicateNumberListViewCRUD(ListView):
 
         return duplicates
 
-class UnorderedDuplicateUpdate(UpdateView):
+class UnorderedDuplicateUpdate(LoginRequiredMixin, UpdateView):
     model = Entry
     fields = ["number", "straight", "ramble", "agent", "status"]  # choose the fields you want editable
     template_name = "tracker_unordered_update.html"
@@ -99,7 +99,7 @@ class UnorderedDuplicateUpdate(UpdateView):
     def get_success_url(self):
         return reverse_lazy("tracker_unordered_duplicate_crud")
 
-class UnorderedDuplicateUpdateFromIndex(UpdateView):
+class DuplicateUpdateFromIndex(LoginRequiredMixin, UpdateView):
     model = Entry
     fields = ["number", "straight", "ramble", "agent", "status"]  # choose the fields you want editable
     template_name = "tracker_unordered_update.html"
@@ -107,8 +107,24 @@ class UnorderedDuplicateUpdateFromIndex(UpdateView):
     def get_success_url(self):
         return reverse_lazy("tracker_home")
 
+class DuplicateUpdateFromDuplicates(LoginRequiredMixin, UpdateView):
+    model = Entry
+    fields = ["number", "straight", "ramble", "agent", "status"]  # choose the fields you want editable
+    template_name = "tracker_unordered_update.html"
 
-class GroupedNumberView(ListView):
+    def get_success_url(self):
+        return reverse_lazy("tracker_duplicate")
+
+class UnorderedDuplicateUpdateFromUnorderedDuplicates(LoginRequiredMixin, UpdateView):
+    model = Entry
+    fields = ["number", "straight", "ramble", "agent", "status"]  # choose the fields you want editable
+    template_name = "tracker_unordered_update.html"
+
+    def get_success_url(self):
+        return reverse_lazy("tracker_unordered_duplicate")
+
+
+class GroupedNumberView(LoginRequiredMixin, ListView):
     model = Entry
     template_name = "tracker_index.html"
     context_object_name = "entries"
@@ -130,3 +146,6 @@ class GroupedNumberView(ListView):
 
         context["groups"] = sorted_groups
         return context
+
+class CompleteDataView(GroupedNumberView):
+    template_name = "tracker_complete_data.html"

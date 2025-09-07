@@ -4,9 +4,12 @@ from core_apps.tracker import views
 
 urlpatterns = [
     path("", views.GroupedNumberView.as_view(), name="tracker_home"),
+    path("entries-complete-data/", views.CompleteDataView.as_view(), name="tracker_entries_complete_data"),
     path("duplicates/", views.DuplicateNumberListView.as_view(), name="tracker_duplicate"),
     path("unordered-duplicates/", views.UnorderedDuplicateNumberListView.as_view(), name="tracker_unordered_duplicate"),
     path("unordered-duplicates-crud/", views.UnorderedDuplicateNumberListViewCRUD.as_view(), name="tracker_unordered_duplicate_crud"),
-    path("unordered-duplicates-crud/<str:pk>/update/", views.UnorderedDuplicateUpdate.as_view(), name="tracker_unordered_update"),
-    path("unordered-duplicates-crud-from-index/<str:pk>/update/", views.UnorderedDuplicateUpdateFromIndex.as_view(), name="tracker_unordered_update_from_index"),
+    path("unordered-duplicates-crudv1/<str:pk>/update/", views.UnorderedDuplicateUpdate.as_view(), name="tracker_unordered_update"),
+    path("duplicates-crud-from-index/<str:pk>/update/", views.DuplicateUpdateFromIndex.as_view(), name="tracker_duplicate_update_from_index"),
+    path("duplicates-crud-from-duplicates/<str:pk>/update/", views.DuplicateUpdateFromDuplicates.as_view(), name="tracker_update_from_duplicates"),
+    path("unordered-duplicates-crudv3-from-unordered-duplicates/<str:pk>/update/", views.UnorderedDuplicateUpdateFromUnorderedDuplicates.as_view(), name="tracker_unordered_update_from_unordered_duplicates"),
 ]
