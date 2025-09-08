@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from core_apps.tracker.views import Error400, Error403, Error404, Error500
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -23,3 +24,9 @@ urlpatterns = [
     path("users/", include("core_apps.users.urls")),
 
 ]
+
+
+# handler400 = Error400.as_view()
+# handler403 = Error403.as_view()
+handler404 = Error404.as_view()
+handler500 = Error500.as_view()

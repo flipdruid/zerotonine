@@ -1,0 +1,60 @@
+/* Error Page Layout */
+.error-page {
+    max-height: 70vh;
+    /* background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* Error Container */
+.error-container {
+    max-width: 600px;
+    text-align: center;
+}
+
+/* Big 404 Code */
+.error-code {
+    font-size: clamp(6rem, 12vw, 12rem);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(to right, #000000, rgba(255, 255, 255, 0.5));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+/* Error Message */
+.error-message {
+    color: rgba(0, 0, 0, 0.92);
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Glass Buttons */
+.btn-glass {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    border-radius: 0.75rem;
+    padding: 0.6rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-glass:hover,
+.btn-glass:focus {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}

@@ -149,3 +149,20 @@ class GroupedNumberView(LoginRequiredMixin, ListView):
 
 class CompleteDataView(GroupedNumberView):
     template_name = "tracker_complete_data.html"
+
+
+
+class Error400(TemplateView):
+    template_name = "error_400.html"
+
+
+class Error403(TemplateView):
+    template_name = "error_403.html"
+
+
+class Error404(TemplateView):
+    template_name = "error_404.html"
+
+
+class Error500(TemplateView):
+    template_name = "error_500.html"
