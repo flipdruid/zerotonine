@@ -26,7 +26,7 @@ urlpatterns = [
 ]
 
 
-# handler400 = Error400.as_view()
-# handler403 = Error403.as_view()
+handler400 = Error400.as_view()
+handler403 = Error403.as_view()
 handler404 = Error404.as_view()
 handler500 = Error500.as_view()
