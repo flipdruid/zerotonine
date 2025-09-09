@@ -38,7 +38,7 @@ SECRET_KEY = getenv("SECRET_KEY")
 
 HASHID_FIELD_SALT = getenv("HASHID_FIELD_SALT")
 
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ["*"]
 
@@ -52,6 +52,7 @@ DJANGO_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "django.contrib.humanize",
 ]
 
 THIRD_PARTY_APPS = [

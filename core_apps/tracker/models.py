@@ -9,8 +9,8 @@ class Entry(models.Model):
         primary_key=True, salt=f"abstractentrymodel{settings.HASHID_FIELD_SALT}"
     )
     number = models.CharField(max_length=4, verbose_name=_("Number"))
-    straight = models.CharField(max_length=20, verbose_name =_("Straight"), default="0")
-    ramble = models.CharField(max_length=20, verbose_name =_("Ramble"), default="0")
+    straight = models.IntegerField(verbose_name =_("Straight"), default=0)
+    ramble = models.IntegerField(verbose_name =_("Ramble"), default=0)
     agent = models.CharField(max_length=50, verbose_name =_("Agent"), default="Agent")
     status = models.BooleanField(verbose_name =_("Status"), default=True)
     created_at = models.DateTimeField(auto_now_add=True)

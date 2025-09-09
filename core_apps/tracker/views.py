@@ -1,35 +1,13 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.shortcuts import render
-from django.db.models import Count
+from django.db.models import Count, Sum
 from django.views.generic import TemplateView, ListView, UpdateView
 from django.conf import settings
 from .models import Entry
 from collections import defaultdict
 # Create your views here.
-class RemovedEntriesView(LoginRequiredMixin, ListView):
-    model = Entry
-    template_name = "tracker_removed_entries.html"
-    context_object_name = "entries"
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        entries = Entry.objects.all().order_by("number")
-        entries = Entry.objects.filter(status=False).order_by("number")
-
-        groups = defaultdict(list)
-        for entry in entries:
-            if entry.number and entry.number[0].isdigit():
-                first_digit = entry.number[0]
-                groups[first_digit].append(entry)
-            else:
-                groups["Other"].append(entry)
-
-        # sort groups by digit (0-9, then Other)
-        sorted_groups = dict(sorted(groups.items(), key=lambda x: (x[0] != "Other", x[0])))
-
-        context["groups"] = sorted_groups
-        return context
 
 class DuplicateNumberListView(LoginRequiredMixin, ListView):
     model = Entry
@@ -53,21 +31,6 @@ class UnorderedDuplicateNumberListView(LoginRequiredMixin, ListView):
     model = Entry
     template_name = "tracker_unordered_duplicates.html"
     context_object_name = "duplicates"
-
-    # def get_queryset(self):
-    #     # Group entries by normalized_number
-    #     entries = Entry.objects.all()
-
-    #     # Build a dictionary: {normalized_number: [entries]}
-    #     groups = {}
-    #     for entry in entries:
-    #         key = entry.normalized_number()
-    #         groups.setdefault(key, []).append(entry)
-
-    #     # Keep only groups that have duplicates
-    #     duplicates = [group for group in groups.values() if len(group) > 1]
-
-    #     return duplicates
 
     def get_queryset(self):
         entries = Entry.objects.filter(status=True)
@@ -172,8 +135,79 @@ class GroupedNumberView(LoginRequiredMixin, ListView):
         context["groups"] = sorted_groups
         return context
 
-class CompleteDataView(GroupedNumberView):
+class CompleteDataView(LoginRequiredMixin, ListView):    
+    model = Entry
     template_name = "tracker_complete_data.html"
+    context_object_name = "entries"
+
+    def get_queryset(self):
+        """
+        Default queryset: all entries.
+        Subclasses can override this to filter differently.
+        """
+        return Entry.objects.all().order_by("number")
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        entries = self.get_queryset()
+
+        # Group entries by first digit
+        groups = defaultdict(list)
+        for entry in entries:
+            first_digit = entry.number[0] if entry.number and entry.number[0].isdigit() else "Other"
+            groups[first_digit].append(entry)
+
+        # Sort groups by digit (0-9, then Other)
+        sorted_groups = dict(sorted(groups.items(), key=lambda x: (x[0] != "Other", x[0])))
+
+        # Compute totals per group and overall
+        context["groups"] = {}
+        overall_straight = 0
+        overall_ramble = 0
+
+        for key, group_entries in sorted_groups.items():
+            entry_ids = [e.id for e in group_entries]
+            totals = Entry.objects.filter(id__in=entry_ids).aggregate(
+                total_straight=Sum('straight'),
+                total_ramble=Sum('ramble')
+            )
+
+            total_straight = totals['total_straight'] or 0
+            total_ramble = totals['total_ramble'] or 0
+            grand_total = total_straight + total_ramble
+
+            overall_straight += total_straight
+            overall_ramble += total_ramble
+
+            context["groups"][key] = {
+                "entries": group_entries,
+                "total_straight": total_straight,
+                "total_ramble": total_ramble,
+                "grand_total": grand_total,
+            }
+
+        # Overall totals
+        context["overall_total_straight"] = overall_straight
+        context["overall_total_ramble"] = overall_ramble
+        context["overall_grand_total"] = overall_straight + overall_ramble
+
+        return context
+
+class RemovedEntriesView(CompleteDataView):
+    def get_queryset(self):
+        return Entry.objects.filter(status=False).order_by("number")
+
+class ActiveOnlyEntriesListView(CompleteDataView):
+    def get_queryset(self):
+        return Entry.objects.filter(status=True).order_by("number")
+
+class CompleteDataUpdateView(LoginRequiredMixin, UpdateView):
+    model = Entry
+    fields = ["number", "straight", "ramble", "agent", "status"]  # choose the fields you want editable
+    template_name = "tracker_unordered_update.html"
+
+    def get_success_url(self):
+        return reverse_lazy("tracker_entries_complete_data")
 
 
 

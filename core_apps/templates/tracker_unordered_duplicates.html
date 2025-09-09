@@ -27,7 +27,8 @@
                                 <td>Group ({{ group.0.normalized_number }})</td>
                                 <td>
                                 {% for entry in group %}
-                                    <a href="{% url 'tracker_unordered_update_from_unordered_duplicates' entry.id %}">{{ entry.number }} </a> |
+                                    <a href="{% url 'tracker_unordered_update_from_unordered_duplicates' entry.id %}">{{ entry.number }}</a> 
+                                    {% if not forloop.last  %}|{% endif %}
                                 {% endfor %}
                                 </td>
                                 

@@ -35,6 +35,10 @@
                      <a class="btn btn-outline-primary mx-1 rounded" style="width: 100px;"  href="{% url 'removed_entries' %}">Cancel</a>
                     {% endif %}
 
+                    {% if 'entries-complete-data' in  request.get_full_path %}
+                     <a class="btn btn-outline-primary mx-1 rounded" style="width: 100px;"  href="{% url 'tracker_entries_complete_data' %}">Cancel</a>
+                    {% endif %}
+
                     </div>
              </div>
              </form>

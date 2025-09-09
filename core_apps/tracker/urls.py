@@ -6,6 +6,7 @@ urlpatterns = [
     path("", views.GroupedNumberView.as_view(), name="tracker_home"),
     path("entries-complete-data/", views.CompleteDataView.as_view(), name="tracker_entries_complete_data"),
     path("removed-entries/", views.RemovedEntriesView.as_view(), name="removed_entries"),
+    path("active-only-entries/", views.ActiveOnlyEntriesListView.as_view(), name="active_only_entries"),
     path("duplicates/", views.DuplicateNumberListView.as_view(), name="tracker_duplicate"),
     path("unordered-duplicates/", views.UnorderedDuplicateNumberListView.as_view(), name="tracker_unordered_duplicate"),
     path("unordered-duplicates-crud/", views.UnorderedDuplicateNumberListViewCRUD.as_view(), name="tracker_unordered_duplicate_crud"),
@@ -14,4 +15,5 @@ urlpatterns = [
     path("duplicates-crud-from-duplicates/<str:pk>/update/", views.DuplicateUpdateFromDuplicates.as_view(), name="tracker_update_from_duplicates"),
     path("unordered-duplicates-crudv3-from-unordered-duplicates/<str:pk>/update/", views.UnorderedDuplicateUpdateFromUnorderedDuplicates.as_view(), name="tracker_unordered_update_from_unordered_duplicates"),
     path("removed-entries-update/<str:pk>/update/", views.RemoveDuplicateEntriesUpdateView.as_view(), name="removed_entries_update"),
+    path("entries-complete-data/-update/<str:pk>/update/", views.CompleteDataUpdateView.as_view(), name="entries_complete_data_update"),
 ]
