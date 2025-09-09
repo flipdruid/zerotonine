@@ -7,12 +7,29 @@ from django.conf import settings
 from .models import Entry
 from collections import defaultdict
 # Create your views here.
-class HomeView(LoginRequiredMixin, TemplateView):
-    template_name = "tracker_index.html"
-    # extra_context = {
-    #     "salt": settings.HASHID_FIELD_SALT,
-    #     "secret": settings.SECRET_KEY,
-    # }
+class RemovedEntriesView(LoginRequiredMixin, ListView):
+    model = Entry
+    template_name = "tracker_removed_entries.html"
+    context_object_name = "entries"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        entries = Entry.objects.all().order_by("number")
+        entries = Entry.objects.filter(status=False).order_by("number")
+
+        groups = defaultdict(list)
+        for entry in entries:
+            if entry.number and entry.number[0].isdigit():
+                first_digit = entry.number[0]
+                groups[first_digit].append(entry)
+            else:
+                groups["Other"].append(entry)
+
+        # sort groups by digit (0-9, then Other)
+        sorted_groups = dict(sorted(groups.items(), key=lambda x: (x[0] != "Other", x[0])))
+
+        context["groups"] = sorted_groups
+        return context
 
 class DuplicateNumberListView(LoginRequiredMixin, ListView):
     model = Entry
@@ -122,6 +139,14 @@ class UnorderedDuplicateUpdateFromUnorderedDuplicates(LoginRequiredMixin, Update
 
     def get_success_url(self):
         return reverse_lazy("tracker_unordered_duplicate")
+
+class RemoveDuplicateEntriesUpdateView(LoginRequiredMixin, UpdateView):
+    model = Entry
+    fields = ["number", "straight", "ramble", "agent", "status"]  # choose the fields you want editable
+    template_name = "tracker_unordered_update.html"
+
+    def get_success_url(self):
+        return reverse_lazy("removed_entries")
 
 
 class GroupedNumberView(LoginRequiredMixin, ListView):

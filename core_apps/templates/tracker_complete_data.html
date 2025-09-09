@@ -23,6 +23,7 @@
                                 <th>Agent</th>
                                 <th>Status</th>
                                 <th>Created</th>
+                                <th>Update</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -41,6 +42,7 @@
                                 {% endif %}
                                 </td>
                                 <td>{{ entry.created_at|date:"Y-m-d H:i" }}</td>
+                                <td>{{ entry.updated_at|date:"Y-m-d H:i" }}</td>
                             </tr>
                             {% endfor %}
                         </tbody>
