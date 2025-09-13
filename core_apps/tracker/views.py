@@ -9,6 +9,9 @@ from collections import defaultdict
 # Create your views here.
 
 
+class HomeTemplateView(TemplateView):
+    template_name = "tracker_home.html"
+
 class DuplicateNumberListView(LoginRequiredMixin, ListView):
     model = Entry
     template_name = "tracker_duplicates.html"
@@ -85,7 +88,7 @@ class DuplicateUpdateFromIndex(LoginRequiredMixin, UpdateView):
     template_name = "tracker_unordered_update.html"
 
     def get_success_url(self):
-        return reverse_lazy("tracker_home")
+        return reverse_lazy("tracker_index")
 
 class DuplicateUpdateFromDuplicates(LoginRequiredMixin, UpdateView):
     model = Entry

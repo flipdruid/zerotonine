@@ -23,8 +23,8 @@ class User(AbstractUser):
     username=models.CharField(verbose_name=_("Username"), max_length=60, unique=True, validators=[UsernameValidator])
     
     EMAIL_FIELD = "email"
-    USERNAME_FIELD="email"
-    REQUIRED_FIELDS = ["username", "first_name", "last_name"]
+    USERNAME_FIELD="username"
+    REQUIRED_FIELDS = ["email", "first_name", "last_name"]
     
     objects = UserManager()
     

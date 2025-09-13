@@ -38,7 +38,7 @@ SECRET_KEY = getenv("SECRET_KEY")
 
 HASHID_FIELD_SALT = getenv("HASHID_FIELD_SALT")
 
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ["*"]
 

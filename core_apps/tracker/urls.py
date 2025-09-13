@@ -3,7 +3,8 @@ from django.urls import path, include
 from core_apps.tracker import views
 
 urlpatterns = [
-    path("", views.GroupedNumberView.as_view(), name="tracker_home"),
+    path("", views.HomeTemplateView.as_view(), name="tracker_home"),
+    path("tracker-index", views.GroupedNumberView.as_view(), name="tracker_index"),
     path("entries-complete-data/", views.CompleteDataView.as_view(), name="tracker_entries_complete_data"),
     path("removed-entries/", views.RemovedEntriesView.as_view(), name="removed_entries"),
     path("active-only-entries/", views.ActiveOnlyEntriesListView.as_view(), name="active_only_entries"),
