@@ -1,0 +1,39 @@
+services:
+  zerotoninedb:
+    image: postgres:17
+    container_name: zerotonine_container
+    ports:
+      - "5433:5432"
+    volumes:
+      - zerotonine_postgres_data:/var/lib/postgresql/data/
+    env_file:
+      - ./.envs/.env.dev
+
+
+  zerotoninedb-django-web:
+    build: .
+    container_name: django-zerotonine-docker
+    depends_on:
+      - zerotoninedb    
+    volumes:
+      - ./static:/app/staticfiles
+      - ./media:/app/media
+    env_file:
+        - ./.envs/.env.dev
+    environment:
+    - DJANGO_SETTINGS_MODULE=core.settings.dev
+    
+  frontend-proxy:
+    image: nginx:latest
+    container_name: nginx-zerotonine-docker
+    ports:
+      - "8001:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./static:/static:ro
+      - ./media:/media:ro
+    depends_on:
+      - zerotoninedb-django-web
+
+volumes:
+  zerotonine_postgres_data:

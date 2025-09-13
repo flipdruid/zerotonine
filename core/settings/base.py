@@ -34,11 +34,15 @@ if path.isfile(local_env_file):
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = getenv("SECRET_KEY")
 
+ALLOWED_HOSTS = getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1").split(",")
+
+CSRF_TRUSTED_ORIGINS = getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
+
 # SECURITY WARNING: don't run with debug turned on in production!
 
 HASHID_FIELD_SALT = getenv("HASHID_FIELD_SALT")
 
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ["*"]
 
@@ -105,11 +109,22 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.sqlite3',
+#         'NAME': BASE_DIR / 'db.sqlite3',
+#     }
+# }
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+  "default": {
+        "ENGINE": 'django.db.backends.postgresql',
+        "NAME": getenv("POSTGRES_DB", "fwadbname"),
+        "USER": getenv("POSTGRES_USER", "fwadbuser"),
+        "PASSWORD": getenv("POSTGRES_PASSWORD", "fwadbpass"),
+        "HOST": getenv("POSTGRES_HOST", "fwadb"),
+        "PORT": getenv("POSTGRES_PORT", "5432"),
+     }   
 }
 
 
@@ -145,10 +160,12 @@ USE_I18N = True
 USE_TZ = True
 
 
+
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = str(BASE_DIR/ "staticfiles")
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -167,7 +184,7 @@ MEDIA_ROOT = path.join(BASE_DIR, "media")
 MEDIA_URL = "/media/"
 
 
-if DEBUG:
-    STATICFILES_DIRS = [path.join(BASE_DIR, "static")]
-else:
-    STATIC_ROOT = path.join(BASE_DIR, "static")
+# if DEBUG:
+#     STATICFILES_DIRS = [path.join(BASE_DIR, "static")]
+# else:
+#     STATIC_ROOT = path.join(BASE_DIR, "static")
