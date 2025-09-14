@@ -7,7 +7,7 @@ services:
     volumes:
       - zerotonine_postgres_data:/var/lib/postgresql/data/
     env_file:
-      - ./.envs/.env.prod
+      - .env.prod
 
   zerotoninedb-django-web:
     build: .
@@ -18,9 +18,9 @@ services:
       - ./static:/app/staticfiles
       - ./media:/app/media
     env_file:
-        - ./.envs/.env.prod
+      - .env.prod
     environment:
-    - DJANGO_SETTINGS_MODULE=core.settings.dev
+      - DJANGO_SETTINGS_MODULE=core.settings.prod
     expose:
       - 8000
     

@@ -19,9 +19,9 @@ services:
       - ./static:/app/staticfiles
       - ./media:/app/media
     env_file:
-        - ./.envs/.env.dev
+      - ./.envs/.env.dev
     environment:
-    - DJANGO_SETTINGS_MODULE=core.settings.dev
+      - DJANGO_SETTINGS_MODULE=core.settings.dev
     
   frontend-proxy:
     image: nginx:latest
