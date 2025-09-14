@@ -22,14 +22,14 @@ services:
     environment:
       - DJANGO_SETTINGS_MODULE=core.settings.prod
     expose:
-      - 8000
+      - "8000"
     
   frontend-proxy:
     image: nginx:latest
     container_name: nginx-zerotonine-docker
     restart: always
     ports:
-      - "8001:80"
+      - "80:80"
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf
       - ./static:/static:ro
