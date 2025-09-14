@@ -38,4 +38,4 @@ services:
       - zerotoninedb-django-web
 
 volumes:
-  zerotonine_postgres_data:
+  zerotonine_postgres_data: {}
