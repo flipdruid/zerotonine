@@ -165,9 +165,9 @@ LOGIN_REDIRECT_URL = getenv("LOGIN_REDIRECT_URL")
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-
-MEDIA_ROOT = path.join(BASE_DIR, "media")
 MEDIA_URL = "/media/"
+MEDIA_ROOT = path.join(BASE_DIR, "media")
+
 
 
 # if DEBUG:

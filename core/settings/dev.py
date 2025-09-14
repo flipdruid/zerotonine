@@ -2,9 +2,7 @@ from .base import * #noqa
 
 from .base import BASE_DIR
 
-DEBUG = True
-
-ALLOWED_HOSTS = ["*"]
+DEBUG = getenv("DEBUG", "True") == "True" #default to True
 
 ALLOWED_HOSTS = getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1").split(",")
 

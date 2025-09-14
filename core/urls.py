@@ -19,7 +19,7 @@ from django.urls import path, include
 from core_apps.tracker.views import Error400, Error403, Error404, Error500
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('secret-superuser/', admin.site.urls),
     path("", include("core_apps.tracker.urls")),
     path("users/", include("core_apps.users.urls")),
 
