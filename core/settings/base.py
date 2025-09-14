@@ -34,17 +34,13 @@ if path.isfile(local_env_file):
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = getenv("SECRET_KEY")
 
-ALLOWED_HOSTS = getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1").split(",")
 
-CSRF_TRUSTED_ORIGINS = getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 
 HASHID_FIELD_SALT = getenv("HASHID_FIELD_SALT")
 
-DEBUG = True
 
-ALLOWED_HOSTS = ["*"]
 
 
 # Application definition
@@ -116,16 +112,6 @@ WSGI_APPLICATION = 'core.wsgi.application'
 #     }
 # }
 
-DATABASES = {
-  "default": {
-        "ENGINE": 'django.db.backends.postgresql',
-        "NAME": getenv("POSTGRES_DB", "fwadbname"),
-        "USER": getenv("POSTGRES_USER", "fwadbuser"),
-        "PASSWORD": getenv("POSTGRES_PASSWORD", "fwadbpass"),
-        "HOST": getenv("POSTGRES_HOST", "fwadb"),
-        "PORT": getenv("POSTGRES_PORT", "5432"),
-     }   
-}
 
 
 # Password validation
