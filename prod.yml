@@ -25,7 +25,6 @@ services:
       - DJANGO_SETTINGS_MODULE=core.settings.prod
     expose:
       - "8000"
-    user: "1000:1000"  # Ensure the container runs with the same UID and GID as the host user
     
   frontend-proxy:
     image: nginx:latest

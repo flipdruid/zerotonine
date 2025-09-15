@@ -27,11 +27,6 @@ RUN pip install --upgrade pip
 COPY /requirements/base.txt /app/requirements/
 RUN pip install --no-cache-dir -r requirements/base.txt
 
-# Copy the entire project directory into the container
-COPY . /app
-
-# Command to run the Django server
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
 
 # Stage 2: Production stage
 FROM python:3.13-slim 
@@ -69,21 +64,16 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 # Switch to the non-root user
-
-
-# Copy the entrypoint script into the container
-COPY ./entrypoint.prod.sh /app/entrypoint.prod.sh
-
-# Make entrypoint script executable
-RUN chmod +x /app/entrypoint.prod.sh
-
 USER appuser
 
 # Collect static files at build time
-# RUN python manage.py collectstatic --noinput
+RUN python manage.py collectstatic --noinput
 
 # Expose the application port
 EXPOSE 8000
+
+# Make entrypoint script executable
+RUN chmod +x /app/entrypoint.prod.sh
 
 # Start the application using Gunicorn
 ENTRYPOINT ["/app/entrypoint.prod.sh"]  
