@@ -11,7 +11,7 @@
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="{% url 'tracker_home' %}" class="active">𝓗ome</a></li>
+          <li class="{% if request.resolver_match.url_name == 'tracker_home' %}disabled{% endif %}"><a href="{% url 'tracker_home' %}" class="active">𝓗ome</a></li>
           <li><a href="{% url 'tracker_index' %}">𝓢ummaries</a></li>
           <li><a href="{% url 'tracker_duplicate' %}">𝓓uplicates</a></li>
           <li><a href="{% url 'tracker_unordered_duplicate' %}">𝓤nordered</a></li>
