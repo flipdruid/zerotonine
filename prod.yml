@@ -17,7 +17,7 @@ services:
     depends_on:
       - zerotoninedb    
     volumes:
-      - ./static:/app/static
+      - ./static:/app/staticfiles
       - ./media:/app/media
     env_file:
       - ./.envs/.env.prod
