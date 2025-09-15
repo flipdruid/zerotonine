@@ -10,7 +10,9 @@ services:
       - ./.envs/.env.dev
 
   zerotoninedb-django-web:
-    build: .
+    build:
+      context: .
+      dockerfile: ./docker/prod/Dockerfile
     container_name: django-zerotonine-docker
     depends_on:
       - zerotoninedb    
