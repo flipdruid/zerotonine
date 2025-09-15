@@ -64,6 +64,14 @@ ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
 # Switch to the non-root user
+
+
+# Copy the entrypoint script into the container
+COPY ./entrypoint.prod.sh /app/entrypoint.prod.sh
+
+# Make entrypoint script executable
+RUN chmod +x /app/entrypoint.prod.sh
+
 USER appuser
 
 # Collect static files at build time
@@ -71,12 +79,6 @@ USER appuser
 
 # Expose the application port
 EXPOSE 8000
-
-# Make entrypoint script executable
-COPY ./entrypoint.prod.sh /app/entrypoint.prod.sh
-
-# Make entrypoint script executable
-RUN chmod +x /app/entrypoint.prod.sh
 
 # Start the application using Gunicorn
 ENTRYPOINT ["/app/entrypoint.prod.sh"]  
