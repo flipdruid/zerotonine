@@ -7,7 +7,7 @@ services:
     volumes:
       - zerotonine_postgres_data:/var/lib/postgresql/data/
     env_file:
-      - .env.prod
+      - ./.envs/.env.dev
 
   zerotoninedb-django-web:
     build: .
