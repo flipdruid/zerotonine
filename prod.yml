@@ -39,3 +39,4 @@ services:
 
 volumes:
   zerotonine_postgres_data: {}
+  
