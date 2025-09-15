@@ -36,17 +36,17 @@ FROM python:3.13-slim
 #     chown -R appuser /app
 
 # ... other build commands
-# ARG UID=1000  # Default UID
-# ARG GID=1000  # Default GID
+ARG UID=1000  # Default UID
+ARG GID=1000  # Default GID
 
 # Create a non-root user
-# RUN addgroup --gid $GID appgroup && adduser --system --uid $UID --ingroup appgroup appuser \
-#     && mkdir -p /app/staticfiles \
-#     && chown -R appuser:appgroup /app
+RUN addgroup --gid $GID appgroup && adduser --system --uid $UID --ingroup appgroup appuser \
+    && mkdir -p /app/staticfiles \
+    && chown -R appuser:appgroup /app
 
-RUN useradd -m appuser && \
-    mkdir -p /app/staticfiles && \
-    chown -R appuser:appuser /app
+# RUN useradd -m appuser && \
+    # mkdir -p /app/staticfiles && \
+    # chown -R appuser:appuser /app
 
 # Copy the Python dependencies from the builder stage
 COPY --from=builder /usr/local/lib/python3.13/site-packages/ /usr/local/lib/python3.13/site-packages/
@@ -56,8 +56,8 @@ COPY --from=builder /usr/local/bin/ /usr/local/bin/
 WORKDIR /app
 
 # Copy the application code
-COPY --chown=appuser:appuser . .
-# RUN chown -R appuser:appgroup /app
+# COPY --chown=appuser:appuser . .
+RUN chown -R appuser:appgroup /app
 
 # Set environment variables to optimize Python behavior in Docker
 ENV PYTHONDONTWRITEBYTECODE=1
