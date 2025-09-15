@@ -30,6 +30,9 @@ RUN pip install --no-cache-dir -r requirements/base.txt
 # Copy the entire project directory into the container
 COPY . /app
 
+# Command to run the Django server
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+
 # Stage 2: Production stage
 FROM python:3.13-slim 
 
