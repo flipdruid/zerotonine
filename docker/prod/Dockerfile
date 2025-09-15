@@ -56,8 +56,8 @@ COPY --from=builder /usr/local/bin/ /usr/local/bin/
 WORKDIR /app
 
 # Copy the application code
-# COPY --chown=appuser:appuser . .
-RUN chown -R appuser:appgroup /app
+COPY --chown=appuser:appuser . .
+# RUN chown -R appuser:appgroup /app
 
 # Set environment variables to optimize Python behavior in Docker
 ENV PYTHONDONTWRITEBYTECODE=1
