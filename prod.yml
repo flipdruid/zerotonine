@@ -21,8 +21,6 @@ services:
       - ./media:/app/media
     env_file:
       - ./.envs/.env.prod
-    environment:
-      - DJANGO_SETTINGS_MODULE=core.settings.prod
     expose:
       - "8000"
     
