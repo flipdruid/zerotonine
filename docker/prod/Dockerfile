@@ -27,6 +27,8 @@ RUN pip install --upgrade pip
 COPY /requirements/base.txt /app/requirements/
 RUN pip install --no-cache-dir -r requirements/base.txt
 
+# Copy the entire project directory into the container
+COPY . /app
 
 # Stage 2: Production stage
 FROM python:3.13-slim 
