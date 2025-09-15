@@ -67,7 +67,7 @@ ENV PYTHONUNBUFFERED=1
 USER appuser
 
 # Collect static files at build time
-RUN python manage.py collectstatic --noinput
+# RUN python manage.py collectstatic --noinput
 
 # Expose the application port
 EXPOSE 8000
