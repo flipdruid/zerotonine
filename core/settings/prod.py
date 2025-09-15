@@ -2,8 +2,6 @@ from .base import * #noqa
 
 from .base import BASE_DIR
 
-STATIC_ROOT = str(BASE_DIR/ "static")
-
 DEBUG = getenv("DEBUG", "True") == "True" #default to True
 
 ALLOWED_HOSTS = getenv("DJANGO_ALLOWED_HOSTS", "127.0.0.1").split(",")
