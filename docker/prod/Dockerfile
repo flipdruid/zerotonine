@@ -73,6 +73,9 @@ USER appuser
 EXPOSE 8000
 
 # Make entrypoint script executable
+COPY ./entrypoint.prod.sh /app/entrypoint.prod.sh
+
+# Make entrypoint script executable
 RUN chmod +x /app/entrypoint.prod.sh
 
 # Start the application using Gunicorn
