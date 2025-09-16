@@ -14,15 +14,31 @@
                     <table class="table table-striped table-bordered mb-0 text-center">
                         <thead class="table-light">
                             <tr>
-                                <th>Entry</th>
+                                <th>Entry</th>                                
+                                <th>S</th>
+                                <th>R</th>
+                                <th>Agent</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             {% for duplicate in duplicates %}
-                            <tr>
-                                <td>{{ duplicate.number }} S-({{duplicate.straight}}) | (R-{{duplicate.ramble}} | {{duplicate.agent}})</td>                             
-                                <td><a href="{% url 'tracker_update_from_duplicates' duplicate.id %}">Update</a></td>   
+                            <tr class="align-middle">
+                                <td><strong style="color: 030635;">{{ duplicate.number }}</strong></td> 
+                                <td>{{duplicate.straight}}</td>                            
+                                <td>{{duplicate.ramble}}</td>                            
+                                <td>{{duplicate.agent}}</td>                            
+                                <!-- <td><a href="{% url 'tracker_remove_duplicate' duplicate.id %}">Remove</a></td>    -->
+                               <td>
+
+                                   <form action="{% url 'tracker_remove_duplicate' duplicate.id %}" method="post" class="align-middle">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm {% if duplicate.status %}btn-outline-danger{% else %}btn-outline-info{% endif %} align-middle" style="margin-bottom: -15px;">
+                                         
+                                            {% if duplicate.status %}Remove{% else %}Activate{% endif %}
+                                        </button>
+                                    </form>
+                               </td>
                                                              
                             </tr>
                             {% endfor %}

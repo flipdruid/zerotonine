@@ -5,8 +5,8 @@
 <div class="container">
    
     <div class="row">
-        <div class="col"></div>
-        <div class="col">
+        <div class="col-1"></div>
+        <div class="col-10">
             <div class="card shadow">
                 <div class="card-header bg-primary text-white">
                     <h5 class="mb-0 text-center">Unordered Duplicates</h5>
@@ -26,10 +26,17 @@
                             <tr>
                                 <td>Group ({{ group.0.normalized_number }})</td>
                                 <td>
-                                {% for entry in group %}
-                                    <a href="{% url 'tracker_unordered_update_from_unordered_duplicates' entry.id %}">{{ entry.number }}</a> 
-                                    {% if not forloop.last  %}|{% endif %}
-                                {% endfor %}
+                                <div class="btn-group d-flex align-items-center justify-content-center" role="group" aria-label="Basic example" >
+                                    {% for entry in group %}
+                                        <form action="{% url 'tracker_remove_unordered_duplicate' entry.id %}" method="post" class="align-middle" >
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm {% if entry.status %}btn-outline-danger{% else %}btn-outline-info{% endif %} d-flex align-items-center justify-content-center">
+                                                <strong>{{ entry.number }}-{{entry.ramble}}</strong>-{{entry.agent}}
+                                            </button>
+                                        </form>
+                                        {% if not forloop.last  %}&nbsp;&nbsp;&nbsp;{% endif %}
+                                    {% endfor %}
+                                </div>
                                 </td>
                                 
                             </tr>
@@ -41,7 +48,7 @@
             </div>
             
         </div>
-        <div class="col"></div>
+        <div class="col-1"></div>
     </div>
 
 </div>

@@ -1,13 +1,12 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
-from django.shortcuts import render
-from django.db.models import Count, Sum
-from django.views.generic import TemplateView, ListView, UpdateView
+from django.shortcuts import render, redirect, get_object_or_404
+from django.db.models import Count, Sum, Q
+from django.views.generic import TemplateView, ListView, UpdateView, View
 from django.conf import settings
 from .models import Entry
 from collections import defaultdict
 # Create your views here.
-
 
 class HomeTemplateView(TemplateView):
     template_name = "tracker_home.html"
@@ -36,7 +35,8 @@ class UnorderedDuplicateNumberListView(LoginRequiredMixin, ListView):
     context_object_name = "duplicates"
 
     def get_queryset(self):
-        entries = Entry.objects.filter(status=True)
+        # entries = Entry.objects.filter(status=True)
+        entries = Entry.objects.filter(Q(status=True) & Q(ramble__gt=0))
 
         # Group entries by normalized_number
         groups = {}
@@ -211,6 +211,28 @@ class CompleteDataUpdateView(LoginRequiredMixin, UpdateView):
 
     def get_success_url(self):
         return reverse_lazy("tracker_entries_complete_data")
+
+class RemoveDuplicateUpdateView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        entry = get_object_or_404(Entry, pk=pk)
+        entry.status = not entry.status
+        entry.save()
+        return redirect("tracker_duplicate")
+
+class RemoveUnoderedDuplicateUpdateView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        entry = get_object_or_404(Entry, pk=pk)
+        entry.status = not entry.status
+        entry.save()
+        return redirect("tracker_unordered_duplicate")
+
+class EnableRemovedEntryUpdateView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        entry = get_object_or_404(Entry, pk=pk)
+        entry.status = True
+        entry.save()
+        return redirect("removed_entries")
+
 
 
 

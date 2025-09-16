@@ -12,10 +12,6 @@ sleep 5
 # Run migrations and collect static files
 python manage.py migrate --noinput --fake-initial
 python manage.py collectstatic --noinput
-python -m gunicorn --bind 0.0.0.0:8000 --workers 3 --reload core.wsgi:application
 
-# Start Gunicorn
-# exec gunicorn core.wsgi:application \
-#     --bind 0.0.0.0:8000 \
-#     --workers 3 \
-#     --timeout 120
+# Start Gunicorn with auto-reload for development
+python -m gunicorn --bind 0.0.0.0:8000 --workers 3 --reload core.wsgi:application

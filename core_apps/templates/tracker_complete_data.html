@@ -34,11 +34,21 @@
                                     <td>{{ entry.ramble }}</td>
                                     <td>{{ entry.agent }}</td>
                                     <td>
-                                        {% if entry.status %}
-                                            <span class="badge bg-success">✓</span>
+                                        {% if request.resolver_match.url_name == 'removed_entries' %} 
+                                            <form action="{% url 'enable_removed_entries' entry.id %}" method="post" class="align-middle">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm {% if entry.status %}btn-outline-danger{% else %}btn-outline-success{% endif %} align-middle" style="margin-bottom: -15px;">
+                                                  {% if entry.status %}Remove{% else %}Enable{% endif %}
+                                                </button>
+                                            </form>
                                         {% else %}
-                                            <span class="badge bg-danger">✗</span>
+                                            {% if entry.status %}
+                                                <span class="badge bg-success">✓</span>
+                                            {% else %}
+                                                <span class="badge bg-danger">✗</span>
+                                            {% endif %}
                                         {% endif %}
+                                        
                                     </td>
                                     <!-- <td>{{ entry.created_at|date:"Y-m-d H:i" }}</td>
                                     <td>{{ entry.updated_at|date:"Y-m-d H:i" }}</td> -->
