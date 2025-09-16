@@ -21,7 +21,7 @@
                         <tbody>
                             {% for duplicate in duplicates %}
                             <tr>
-                                <td>{{ duplicate.number }}</td>                             
+                                <td>{{ duplicate.number }} S-({{duplicate.straight}}) | (R-{{duplicate.ramble}} | {{duplicate.agent}})</td>                             
                                 <td><a href="{% url 'tracker_update_from_duplicates' duplicate.id %}">Update</a></td>   
                                                              
                             </tr>

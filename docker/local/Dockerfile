@@ -66,4 +66,4 @@ EXPOSE 8000
 RUN chmod +x /app/entrypoint.prod.sh
 
 # Start the application using Gunicorn
-ENTRYPOINT ["/app/entrypoint.prod.sh"]  
+ENTRYPOINT ["/app/entrypoint.dev.sh"]  
