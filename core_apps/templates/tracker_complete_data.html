@@ -25,8 +25,15 @@
                                     <th>Update</th> -->
                                 </tr>
                             </thead>
+
+                            
                             <tbody>
+
+                                {% if not request.resolver_match.url_name == 'removed_entries_summary' %} 
+
                                 {% for entry in group.entries %}
+
+                                
                                 <tr>
                                     <!-- <td>{{ entry.id }}</td> -->
                                     <td>{{ entry.number }}</td>
@@ -54,6 +61,7 @@
                                     <td>{{ entry.updated_at|date:"Y-m-d H:i" }}</td> -->
                                 </tr>
                                 {% endfor %}
+                                {% endif %}
                                 <!-- Totals row per group -->
                                 <tr class="table-secondary">
                                     <td colspan="1"><strong>Total</strong></td>
@@ -71,7 +79,7 @@
         </div>
 
         <!-- Overall totals -->
-        <div class="card shadow mb-5">
+        <!-- <div class="card shadow mb-5">
             <div class="card-header bg-dark text-white">
                 <h6 class="mb-0">Overall Totals</h6>
             </div>
@@ -80,7 +88,14 @@
                 <p><strong>Total Ramble:</strong> {{ overall_total_ramble }}</p>
                 <p><strong>Grand Total:</strong> {{ overall_grand_total }}</p>
             </div>
-        </div>
+        </div> -->
+        <div class="alert alert-info text-center" role="alert">
+                <h5>Overall Totals</h5>
+                <strong>Straight:</strong> {{ overall_total_straight }} |
+                <strong>Ramble:</strong> {{ overall_total_ramble }} |
+                <strong>Grand:</strong> {{ overall_grand_total }}
+            </div>
+
     </div>
 </div>
 {% endblock %}

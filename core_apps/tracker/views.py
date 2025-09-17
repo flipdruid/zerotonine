@@ -1,7 +1,7 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.shortcuts import render, redirect, get_object_or_404
-from django.db.models import Count, Sum, Q
+from django.db.models import Count, Sum, Q, F
 from django.views.generic import TemplateView, ListView, UpdateView, View
 from django.conf import settings
 from .models import Entry
@@ -19,11 +19,11 @@ class DuplicateNumberListView(LoginRequiredMixin, ListView):
     def get_queryset(self):
         # Find duplicate numbers
         dup_numbers = (
-            Entry.objects
+            Entry.objects.filter(status=True)
             .values('number')
             .annotate(count_id=Count('id'))
             .filter(count_id__gt=1)
-            .values_list('number', flat=True).filter(status=True)
+            .values_list('number', flat=True)
         )
 
         # Return actual duplicate records
@@ -200,6 +200,10 @@ class RemovedEntriesView(CompleteDataView):
     def get_queryset(self):
         return Entry.objects.filter(status=False).order_by("number")
 
+class RemovedEntriesSummaryView(RemovedEntriesView):
+    template_name = "tracker_complete_data.html"
+
+
 class ActiveOnlyEntriesListView(CompleteDataView):
     def get_queryset(self):
         return Entry.objects.filter(status=True).order_by("number")
@@ -233,16 +237,65 @@ class EnableRemovedEntryUpdateView(LoginRequiredMixin, View):
         entry.save()
         return redirect("removed_entries")
 
+class AgentGroupedEntriesDetailsView(TemplateView):
+    template_name = "tracker_agent_grouped_entries_detail.html"
 
+    def get_queryset(self):
+        """
+        Default queryset: all entries.
+        Subclasses can override this to filter differently.
+        """
+        return Entry.objects.all()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        qs = self.get_queryset().order_by("agent", "-created_at")
+        agents = {}
+        # qs = Entry.objects.all().order_by("agent", "-created_at")
+
+        for entry in qs:
+            if entry.agent not in agents:
+                agents[entry.agent] = {
+                    "entries": [],
+                    "straight_total": 0,
+                    "ramble_total": 0,
+                    "grand_total": 0,
+                }
+
+            agents[entry.agent]["entries"].append(entry)
+            agents[entry.agent]["straight_total"] += entry.straight
+            agents[entry.agent]["ramble_total"] += entry.ramble
+            agents[entry.agent]["grand_total"] += entry.straight + entry.ramble
+
+        context["groups"] = agents
+
+        context["overall"] = qs.aggregate(
+            overall_straight=Sum("straight"),
+            overall_ramble=Sum("ramble"),
+            overall_grand=Sum(F("straight") + F("ramble")),
+        )
+
+        return context
+
+
+
+class AgentGroupedEntriesSummaryView(AgentGroupedEntriesDetailsView):
+    template_name = "tracker_agent_grouped_entries_detail.html"    
+
+
+class AgentGroupedRemoveEntriesDetailsView(AgentGroupedEntriesDetailsView):
+    def get_queryset(self):
+        return Entry.objects.filter(status=False)
+
+class AgentGroupedRemoveEntriesSummaryView(AgentGroupedRemoveEntriesDetailsView):
+    template_name = "tracker_agent_grouped_entries_detail.html"
 
 
 class Error400(TemplateView):
     template_name = "error_400.html"
 
-
 class Error403(TemplateView):
     template_name = "error_403.html"
-
 
 class Error404(TemplateView):
     template_name = "error_404.html"

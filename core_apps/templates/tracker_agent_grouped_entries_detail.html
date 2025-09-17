@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block head_title %}Summaries{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <h2 class="text-center mb-4">Grouped by Agent {% if request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries_summary' or request.resolver_match.url_name == 'tracker_agent_grouped_entries_summary' %}Summary{% endif%}</h2>
+    
+        {% for agent, data in groups.items %}
+        
+            <div class="col"> 
+                <div class="card mb-4 shadow">
+                        <div class="card-header bg-primary text-white text-center">
+                            <strong>{{ agent }}</strong>
+                        </div>
+
+                        
+                            <div class="card-body">
+                                
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                            <th>Number</th>
+                                            <th>Straight</th>
+                                            <th>Ramble</th>
+                                            {% if request.resolver_match.url_name == 'tracker_agent_grouped_entries' or request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries' %}
+                                                <th>Status</th>
+                                            {% else %}
+                                            <th>Total</th>
+                                            {% endif %}
+                                            </tr>
+                                        </thead>
+                                        {% if request.resolver_match.url_name == 'tracker_agent_grouped_entries' or request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries' %}
+                                            <tbody>
+                                                {% for entry in data.entries %}
+                                                <tr>
+                                                <td>{{ entry.number }}</td>
+                                                <td>{{ entry.straight }}</td>
+                                                <td>{{ entry.ramble }}</td>
+                                                <td>{{ entry.status|yesno:"Active,Inactive" }}</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        {% endif %}
+                                        <tfoot>
+                                            <tr class="fw-bold color-warning">
+                                            <td>Totals</td>
+                                            <td class="color-warning">{{ data.straight_total }}</td>
+                                            <td class="color-warning">{{ data.ramble_total }}</td>
+                                            <td class="color-warning">{{ data.grand_total }}</td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                         
+                            </div>            
+                </div>
+            </div>  
+         
+        {% endfor %}     
+    </div>        
+    <!-- Overall totals -->
+            <div class="alert alert-info text-center" role="alert">
+                <h5>Overall Totals</h5>
+                <strong>Straight:</strong> {{ overall.overall_straight }} |
+                <strong>Ramble:</strong> {{ overall.overall_ramble }} |
+                <strong>Grand:</strong> {{ overall.overall_grand }}
+            </div>
+
+</div>
+{% endblock %}
+
