@@ -18,6 +18,7 @@ class DuplicateNumberListView(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         # Find duplicate numbers
+
         dup_numbers = (
             Entry.objects.filter(status=True)
             .values('number')
@@ -25,9 +26,9 @@ class DuplicateNumberListView(LoginRequiredMixin, ListView):
             .filter(count_id__gt=1)
             .values_list('number', flat=True)
         )
-
+        status_false = Entry.objects.filter(status=True)
         # Return actual duplicate records
-        return Entry.objects.filter(number__in=dup_numbers).order_by('number')
+        return status_false.filter(number__in=dup_numbers).order_by('number')
 
 class UnorderedDuplicateNumberListView(LoginRequiredMixin, ListView):
     model = Entry
