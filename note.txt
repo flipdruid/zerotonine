@@ -10,7 +10,7 @@ up:
 	docker compose -f dev.yml up -d --remove-orphans
 
 down:
-	docker compose -f dev.yml down
+	docker compose -f dev.yml down --remove-orphans
 
 down-v:
 	docker compose -f dev.yml down -v
