@@ -1,7 +1,7 @@
 services:
   zerotoninedb:
     image: postgres:17
-    container_name: zerotonine_container
+    container_name: postgres-zerotonine-docker
     ports:
       - "5433:5432"
     volumes:
