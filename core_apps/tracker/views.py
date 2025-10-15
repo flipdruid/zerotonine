@@ -292,7 +292,7 @@ class AgentGroupedEntriesAbove10(AgentGroupedEntriesDetailsView):
     
     def get_queryset(self):
         statusTrue = Entry.objects.filter(status=True)
-        above10 = statusTrue.filter(Q(straight__gt=10) & Q(ramble__gt=10))
+        above10 = statusTrue.filter(Q(straight__gt=10) or Q(ramble__gt=10))
         return above10       
         
 
