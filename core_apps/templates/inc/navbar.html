@@ -13,6 +13,7 @@
         <ul>
 
           <li><a {% if not request.resolver_match.url_name == 'tracker_home' %} href="{% url 'tracker_home' %}" {% else %} class="active" {% endif %} >Home</a></li>          
+          <li><a {% if not request.resolver_match.url_name == 'add_entry' %} href="{% url 'add_entry' %}" {% else %} class="active" {% endif %} >Add</a></li>          
           <li><a {% if not request.resolver_match.url_name == 'tracker_index' %} href="{% url 'tracker_index' %}" {% else %} class="active" {% endif %}>Summaries</a></li>
           <li><a {% if not request.resolver_match.url_name == 'tracker_duplicate' %} href="{% url 'tracker_duplicate' %}" {% else %} class="active" {% endif %}>Duplicates</a></li>
           <li><a {% if not request.resolver_match.url_name == 'tracker_unordered_duplicate' %} href="{% url 'tracker_unordered_duplicate' %}" {% else %} class="active"  {% endif %}>Unordered</a></li>
@@ -35,6 +36,7 @@
             <ul>
               <li><a {% if not request.resolver_match.url_name == 'tracker_agent_grouped_entries_summary' %} href="{% url 'tracker_agent_grouped_entries_summary' %}" {% else %} class="active" {% endif %}>Summary</a></li>
               <li><a {% if not request.resolver_match.url_name == 'tracker_agent_grouped_entries' %} href="{% url 'tracker_agent_grouped_entries' %}" {% else %} class="active" {% endif %}>Details</a></li>
+              <li><a {% if not request.resolver_match.url_name == 'tracker_agent_grouped_above10' %} href="{% url 'tracker_agent_grouped_above10' %}" {% else %} class="active" {% endif %}>Above 10</a></li>
             </ul>
           </li> 
           <!-- 

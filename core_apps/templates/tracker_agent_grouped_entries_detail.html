@@ -4,7 +4,7 @@
 {% block content %}
 <div class="container">
     <div class="row">
-        <h2 class="text-center mb-4">Grouped by Agent {% if request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries_summary' or request.resolver_match.url_name == 'tracker_agent_grouped_entries_summary' %}Summary{% endif%}</h2>
+        <h2 class="text-center mb-4">Grouped by Agent {% if request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries_summary' or request.resolver_match.url_name == 'tracker_agent_grouped_entries_summary' %}Summary{% endif%} {% if request.resolver_match.url_name == 'tracker_agent_grouped_above10' %} Above 10 {% endif %}</h2>
     
         {% for agent, data in groups.items %}
         
