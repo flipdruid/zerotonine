@@ -2,14 +2,24 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Count, Sum, Q, F
-from django.views.generic import TemplateView, ListView, UpdateView, View
+from django.views.generic import TemplateView, ListView, UpdateView, View, CreateView
 from django.conf import settings
 from .models import Entry
+from .forms import EntryForm
 from collections import defaultdict
+from django.utils.translation import gettext_lazy as _
 # Create your views here.
 
 class HomeTemplateView(TemplateView):
     template_name = "tracker_home.html"
+
+class CreateEntryView(LoginRequiredMixin, CreateView):
+    model = Entry
+    form_class = EntryForm
+    # fields = ["number", "straight", "ramble", "agent", "status"]
+    template_name = "tracker_add_entry.html"
+    success_url  = reverse_lazy("add_entry")
+
 
 class DuplicateNumberListView(LoginRequiredMixin, ListView):
     model = Entry
@@ -238,7 +248,7 @@ class EnableRemovedEntryUpdateView(LoginRequiredMixin, View):
         entry.save()
         return redirect("removed_entries")
 
-class AgentGroupedEntriesDetailsView(TemplateView):
+class AgentGroupedEntriesDetailsView(LoginRequiredMixin, TemplateView):
     template_name = "tracker_agent_grouped_entries_detail.html"
 
     def get_queryset(self):
@@ -278,7 +288,12 @@ class AgentGroupedEntriesDetailsView(TemplateView):
 
         return context
 
-
+class AgentGroupedEntriesAbove10(AgentGroupedEntriesDetailsView):
+    def get_queryset(self):
+        statusTrue = Entry.objects.filter(status=True)
+        above10 = statusTrue.filter(Q(straight__gt=10) & Q(ramble__gt=10))
+        return above10
+        
 
 class AgentGroupedEntriesSummaryView(AgentGroupedEntriesDetailsView):
     template_name = "tracker_agent_grouped_entries_detail.html"    
