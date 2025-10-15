@@ -289,10 +289,11 @@ class AgentGroupedEntriesDetailsView(LoginRequiredMixin, TemplateView):
         return context
 
 class AgentGroupedEntriesAbove10(AgentGroupedEntriesDetailsView):
+    
     def get_queryset(self):
         statusTrue = Entry.objects.filter(status=True)
         above10 = statusTrue.filter(Q(straight__gt=10) & Q(ramble__gt=10))
-        return above10
+        return above10       
         
 
 class AgentGroupedEntriesSummaryView(AgentGroupedEntriesDetailsView):
