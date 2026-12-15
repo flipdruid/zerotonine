@@ -18,6 +18,7 @@ env/
 Dockerfile
 
 # Environment / secrets
+.envs/
 *.env
 *.env.*
 

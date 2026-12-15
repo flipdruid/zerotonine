@@ -20,6 +20,7 @@
           <!-- <li><a href="{% url 'tracker_unordered_duplicate_crud' %}">UnorderedCRUD</a></li> -->
           <li><a {% if not request.resolver_match.url_name == 'tracker_entries_complete_data' %} href="{% url 'tracker_entries_complete_data' %}" {% else %} class="active" {% endif %}>AllEntries</a></li>
           <li><a {% if not request.resolver_match.url_name == 'active_only_entries' %} href="{% url 'active_only_entries' %}" {% else %} class="active" {% endif %}>ActiveEntries</a></li>
+          <li><a {% if not request.resolver_match.url_name == 'tracker_no_duplicate' %} href="{% url 'tracker_no_duplicate' %}" {% else %} class="active" {% endif %}>NoDuplicates</a></li>
           
           
           
@@ -36,7 +37,10 @@
             <ul>
               <li><a {% if not request.resolver_match.url_name == 'tracker_agent_grouped_entries_summary' %} href="{% url 'tracker_agent_grouped_entries_summary' %}" {% else %} class="active" {% endif %}>Summary</a></li>
               <li><a {% if not request.resolver_match.url_name == 'tracker_agent_grouped_entries' %} href="{% url 'tracker_agent_grouped_entries' %}" {% else %} class="active" {% endif %}>Details</a></li>
-              <li><a {% if not request.resolver_match.url_name == 'tracker_agent_grouped_above10' %} href="{% url 'tracker_agent_grouped_above10' %}" {% else %} class="active" {% endif %}>Above 10</a></li>
+              <li><a {% if not request.resolver_match.url_name == 'tracker_agent_grouped_above10' %} href="{% url 'tracker_agent_grouped_above10' %}" {% else %} class="active" {% endif %}>Above 5-10</a></li>
+              <li><a {% if not request.resolver_match.url_name == 'tracker_agent_grouped_straight_above5' %} href="{% url 'tracker_agent_grouped_straight_above5' %}" {% else %} class="active" {% endif %}>Straight &gt; 5</a></li>
+              <li><a {% if not request.resolver_match.url_name == 'tracker_agent_grouped_straight_above10' %} href="{% url 'tracker_agent_grouped_straight_above10' %}" {% else %} class="active" {% endif %}>Straight &gt; 10</a></li>
+              <li><a {% if not request.resolver_match.url_name == 'tracker_agent_grouped_ramble_above10' %} href="{% url 'tracker_agent_grouped_ramble_above10' %}" {% else %} class="active" {% endif %}>Ramble &gt; 10</a></li>
             </ul>
           </li> 
           <!-- 

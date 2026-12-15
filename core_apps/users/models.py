@@ -8,7 +8,7 @@ from hashid_field import HashidAutoField
 
 
 class UsernameValidator(validators.RegexValidator):
-    regex = r"^[\w.@+-]+Z"
+    regex = r"^[\w.@+-]+\Z"
     message = _("Your username is not valid. A username can only contain letters, numbers, a dot, "
                 "@ symbol, + symbol and a hyphen")
 
@@ -20,7 +20,7 @@ class User(AbstractUser):
     first_name= models.CharField(verbose_name=_("First Name"), max_length=60)
     last_name= models.CharField(verbose_name=_("Last Name"), max_length=60)
     email=models.EmailField(verbose_name=_("Email Address"), unique=True, db_index=True)
-    username=models.CharField(verbose_name=_("Username"), max_length=60, unique=True, validators=[UsernameValidator])
+    username=models.CharField(verbose_name=_("Username"), max_length=60, unique=True, validators=[UsernameValidator()])
     
     EMAIL_FIELD = "email"
     USERNAME_FIELD="username"

@@ -4,7 +4,7 @@
 {% block content %}
 <div class="container">
     <div class="row">
-        <h2 class="text-center mb-4">Grouped by Agent {% if request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries_summary' or request.resolver_match.url_name == 'tracker_agent_grouped_entries_summary' %}Summary{% endif%} {% if request.resolver_match.url_name == 'tracker_agent_grouped_above10' %} Above 10 {% endif %}</h2>
+        <h2 class="text-center mb-4">Grouped by Agent {% if request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries_summary' or request.resolver_match.url_name == 'tracker_agent_grouped_entries_summary' %}Summary{% endif%} {% if request.resolver_match.url_name == 'tracker_agent_grouped_above10' %} Above 10 {% endif %}{% if request.resolver_match.url_name == 'tracker_agent_grouped_straight_above5' %} Straight &gt; 5 {% endif %}{% if request.resolver_match.url_name == 'tracker_agent_grouped_straight_above10' %} Straight &gt; 10 {% endif %}{% if request.resolver_match.url_name == 'tracker_agent_grouped_ramble_above10' %} Ramble &gt; 10 {% endif %}</h2>
     
         {% for agent, data in groups.items %}
         
@@ -23,14 +23,14 @@
                                             <th>Number</th>
                                             <th>Straight</th>
                                             <th>Ramble</th>
-                                            {% if request.resolver_match.url_name == 'tracker_agent_grouped_entries' or request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries' or request.resolver_match.url_name == 'tracker_agent_grouped_above10' %}
+                                            {% if request.resolver_match.url_name == 'tracker_agent_grouped_entries' or request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries' or request.resolver_match.url_name == 'tracker_agent_grouped_above10' or request.resolver_match.url_name == 'tracker_agent_grouped_straight_above5' or request.resolver_match.url_name == 'tracker_agent_grouped_straight_above10' or request.resolver_match.url_name == 'tracker_agent_grouped_ramble_above10' %}
                                                 <th>Status</th>
                                             {% else %}
                                             <th>Total</th>
                                             {% endif %}
                                             </tr>
                                         </thead>
-                                        {% if request.resolver_match.url_name == 'tracker_agent_grouped_entries' or request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries' or request.resolver_match.url_name == 'tracker_agent_grouped_above10' %}
+                                        {% if request.resolver_match.url_name == 'tracker_agent_grouped_entries' or request.resolver_match.url_name == 'tracker_agent_grouped_remove_entries' or request.resolver_match.url_name == 'tracker_agent_grouped_above10' or request.resolver_match.url_name == 'tracker_agent_grouped_straight_above5' or request.resolver_match.url_name == 'tracker_agent_grouped_straight_above10' or request.resolver_match.url_name == 'tracker_agent_grouped_ramble_above10' %}
                                             <tbody>
                                                 {% for entry in data.entries %}
                                                 <tr>

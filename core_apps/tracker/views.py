@@ -219,6 +219,19 @@ class ActiveOnlyEntriesListView(CompleteDataView):
     def get_queryset(self):
         return Entry.objects.filter(status=True).order_by("number")
 
+class NoDuplicateNumberListView(CompleteDataView):
+    """Active entries whose number appears only once (exact match)."""
+
+    def get_queryset(self):
+        active = Entry.objects.filter(status=True)
+        unique_numbers = (
+            active.values("number")
+            .annotate(count_id=Count("id"))
+            .filter(count_id=1)
+            .values_list("number", flat=True)
+        )
+        return active.filter(number__in=unique_numbers).order_by("number")
+
 class CompleteDataUpdateView(LoginRequiredMixin, UpdateView):
     model = Entry
     fields = ["number", "straight", "ramble", "agent", "status"]  # choose the fields you want editable
@@ -292,9 +305,30 @@ class AgentGroupedEntriesAbove10(AgentGroupedEntriesDetailsView):
     
     def get_queryset(self):
         statusTrue = Entry.objects.filter(status=True)
-        above10 = statusTrue.filter(Q(straight__gt=10) or Q(ramble__gt=10))
-        return above10       
-        
+        above10 = statusTrue.filter(Q(straight__gt=10) | Q(ramble__gt=10))
+        return above10
+
+
+class AgentGroupedStraightAbove5(AgentGroupedEntriesDetailsView):
+    """Active entries with Straight greater than 5, grouped by agent."""
+
+    def get_queryset(self):
+        return Entry.objects.filter(status=True, straight__gt=5)
+
+
+class AgentGroupedStraightAbove10(AgentGroupedEntriesDetailsView):
+    """Active entries with Straight greater than 10, grouped by agent."""
+
+    def get_queryset(self):
+        return Entry.objects.filter(status=True, straight__gt=10)
+
+
+class AgentGroupedRambleAbove10(AgentGroupedEntriesDetailsView):
+    """Active entries with Ramble greater than 10, grouped by agent."""
+
+    def get_queryset(self):
+        return Entry.objects.filter(status=True, ramble__gt=10)
+
 
 class AgentGroupedEntriesSummaryView(AgentGroupedEntriesDetailsView):
     template_name = "tracker_agent_grouped_entries_detail.html"    
