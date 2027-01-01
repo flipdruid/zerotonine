@@ -43,6 +43,18 @@ zerotonine-db:
 create-app:
 	docker compose -f dev.yml run --rm zerotoninedb-django-web python manage.py startapp <app_name>
 
+# Change the date each time. Saved one folder above the project. Never commit backups.
+# //tmp (double slash) is intentional: Git Bash on Windows rewrites /tmp to a Windows path.
+db-backup:
+	docker exec postgres-zerotonine-docker pg_dump -U zerotonineuser -d zerotoninedbname -Fc -f //tmp/zerotonine.dump
+	docker cp postgres-zerotonine-docker:/tmp/zerotonine.dump ../zerotonine_YYYY-MM-DD.dump
 
-docker compose -f dev.yml down --remove-orphans
-docker-compose -f dev.yml up --build --remove-orphans
+db-backup-check:
+	docker exec postgres-zerotonine-docker pg_restore --list //tmp/zerotonine.dump
+
+# WARNING: replaces the current data with the backup. Make a fresh backup first.
+db-restore:
+	docker stop django-zerotonine-docker
+	docker cp ../zerotonine_YYYY-MM-DD.dump postgres-zerotonine-docker:/tmp/restore.dump
+	docker exec postgres-zerotonine-docker pg_restore -U zerotonineuser -d zerotoninedbname --clean --if-exists //tmp/restore.dump
+	docker start django-zerotonine-docker
