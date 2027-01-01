@@ -30,13 +30,15 @@
                                 <td>{{duplicate.agent}}</td>                            
                                 <!-- <td><a href="{% url 'tracker_remove_duplicate' duplicate.id %}">Remove</a></td>    -->
                                <td>
-
-                                   <form action="{% url 'tracker_remove_duplicate' duplicate.id %}" method="post" class="align-middle">
-                                        {% csrf_token %}
-                                        <button type="submit" class="btn btn-sm {% if duplicate.status %}btn-outline-danger{% else %}btn-outline-info{% endif %} align-middle" style="margin-bottom: -15px;">
-                                            {% if duplicate.status %}Remove{% else %}Activate{% endif %}
-                                        </button>
-                                    </form>
+                                   <div class="d-flex justify-content-center align-items-center gap-1">
+                                        <a href="{% url 'tracker_update_from_duplicates' duplicate.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        <form action="{% url 'tracker_remove_duplicate' duplicate.id %}" method="post" class="m-0">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm {% if duplicate.status %}btn-outline-danger{% else %}btn-outline-info{% endif %}">
+                                                {% if duplicate.status %}Remove{% else %}Activate{% endif %}
+                                            </button>
+                                        </form>
+                                   </div>
                                </td>
                                                              
                             </tr>

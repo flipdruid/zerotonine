@@ -21,6 +21,9 @@
                                     <th>R</th>
                                     <th>Agent</th>
                                     <th>Stat</th>
+                                    {% if request.resolver_match.url_name == 'tracker_no_duplicate' %}
+                                    <th>Action</th>
+                                    {% endif %}
                                     <!-- <th>Created</th>
                                     <th>Update</th> -->
                                 </tr>
@@ -57,6 +60,9 @@
                                         {% endif %}
                                         
                                     </td>
+                                    {% if request.resolver_match.url_name == 'tracker_no_duplicate' %}
+                                    <td><a href="{% url 'tracker_no_duplicate_update' entry.id %}" class="btn btn-sm btn-outline-primary">Edit</a></td>
+                                    {% endif %}
                                     <!-- <td>{{ entry.created_at|date:"Y-m-d H:i" }}</td>
                                     <td>{{ entry.updated_at|date:"Y-m-d H:i" }}</td> -->
                                 </tr>

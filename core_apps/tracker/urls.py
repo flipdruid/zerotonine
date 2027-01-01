@@ -21,6 +21,7 @@ urlpatterns = [
     path("active-only-entries/", views.ActiveOnlyEntriesListView.as_view(), name="active_only_entries"),
     path("duplicates/", views.DuplicateNumberListView.as_view(), name="tracker_duplicate"),
     path("no-duplicates/", views.NoDuplicateNumberListView.as_view(), name="tracker_no_duplicate"),
+    path("no-duplicates-update/<str:pk>/update/", views.NoDuplicateUpdateView.as_view(), name="tracker_no_duplicate_update"),
     path("remove-duplicate/<str:pk>/delete/", views.RemoveDuplicateUpdateView.as_view(), name="tracker_remove_duplicate"),
     path("remove-unordered-duplicate/<str:pk>/delete/", views.RemoveUnoderedDuplicateUpdateView.as_view(), name="tracker_remove_unordered_duplicate"),
     path("unordered-duplicates/", views.UnorderedDuplicateNumberListView.as_view(), name="tracker_unordered_duplicate"),

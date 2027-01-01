@@ -39,6 +39,10 @@
                      <a class="btn btn-outline-primary mx-1 rounded" style="width: 100px;"  href="{% url 'tracker_entries_complete_data' %}">Cancel</a>
                     {% endif %}
 
+                    {% if 'no-duplicates-update' in  request.get_full_path %}
+                     <a class="btn btn-outline-primary mx-1 rounded" style="width: 100px;"  href="{% url 'tracker_no_duplicate' %}">Cancel</a>
+                    {% endif %}
+
                     </div>
              </div>
              </form>

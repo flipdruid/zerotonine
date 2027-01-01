@@ -232,6 +232,16 @@ class NoDuplicateNumberListView(CompleteDataView):
         )
         return active.filter(number__in=unique_numbers).order_by("number")
 
+class NoDuplicateUpdateView(LoginRequiredMixin, UpdateView):
+    """Edit an entry from the No Duplicates page, then return to it."""
+
+    model = Entry
+    fields = ["number", "straight", "ramble", "agent", "status"]
+    template_name = "tracker_unordered_update.html"
+
+    def get_success_url(self):
+        return reverse_lazy("tracker_no_duplicate")
+
 class CompleteDataUpdateView(LoginRequiredMixin, UpdateView):
     model = Entry
     fields = ["number", "straight", "ramble", "agent", "status"]  # choose the fields you want editable
